@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio · A lending library design system</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="actions.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg aria-hidden="true" width="38" height="32" viewBox="0 0 38 32" fill="currentColor"><path d="M1 1h7v30H1zm10 0h7v30h-7zm9 3 6-3 11 27-6 3z"/></svg> Folio</div>
+  <nav aria-label="View">
+    <button id="shelf" aria-pressed="true">Library</button>
+    <button id="kit" aria-pressed="false">Design system</button>
+  </nav>
+  <button id="theme" class="outline" aria-pressed="false">Dark mode</button>
+</header>
+<main>
+<section id="library">
+  <div class="bar">
+    <h1>Reading room</h1>
+    <label class="find">
+      <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="m16 16 7 7"/></svg>
+      <input id="query" aria-label="Search by title or author" placeholder="Search by title or author" type="search">
+    </label>
+  </div>
+  <div class="filters" role="group" aria-label="Filter books">
+    <button aria-pressed="true" data-filter="all">All titles</button>
+    <button aria-pressed="false" data-filter="available">Available</button>
+    <button aria-pressed="false" data-filter="borrowed">My loans</button>
+    <span id="count" role="status"></span>
+  </div>
+  <div class="grid" id="results"></div>
+  <div id="empty" hidden><h2>No matching titles</h2><p>Clear the search and show every book.</p><button id="reset">Show all</button></div>
+</section>
+<section id="system" hidden>
+  <h1>Design system</h1>
+  <p>Folio · Library edition 1.0</p>
+  <h2>01 &nbsp; Color roles</h2>
+  <p>Switch dark mode to compare both palettes. The colors come from the same manifest as the Lean checks.</p>
+  <div class="swatches" id="palette"></div>
+  <h2>02 &nbsp; Rhythm</h2>
+  <p>Spacing steps in pixels, from icon gaps to section margins.</p>
+  <div id="scale"></div>
+  <h2>03 &nbsp; Typography</h2>
+  <p class="display">A library in motion</p>
+  <p>Georgia for titles. Arial for instructions and controls. Monospace for labels and measurements.</p>
+  <h2>04 &nbsp; Borrowing states</h2>
+  <p>Each row uses a separate demonstration copy. Confirm or cancel to explore the transitions.</p>
+  <div id="samples"></div>
+  <h2>05 &nbsp; Composition</h2>
+  <p>Library → filter → book card → confirmation → updated shelf. Search and lending status narrow the same list. A live message announces each confirmed change.</p>
+  <button id="explore">Explore the library</button>
+</section>
+</main>
+<footer>Folio &nbsp; / &nbsp; A design system example. Fictional books and loans reset on reload.</footer>
+<dialog id="confirmDialog" aria-labelledby="prompt" aria-describedby="description">
+  <h2 id="prompt"></h2>
+  <p id="description"></p>
+  <div class="actions"><button class="outline" id="cancel" autofocus>Cancel</button><button id="confirm"></button></div>
+</dialog>
+<div id="message" role="status"></div>
+</body>
+</html>

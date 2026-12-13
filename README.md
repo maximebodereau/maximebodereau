@@ -7,13 +7,15 @@ Product designer in Nantes. I design and prototype creative tools, AI products a
 - [UX Design Skill](https://github.com/maximebodereau/ux-design-skill) brings UX methods into the workflow of AI coding agents.
 - [Selected design work on Behance](https://www.behance.net/MAXIMEBODE5063) covers product UX/UI, art direction and editorial design.
 
-## Design Promises
+## Lean Design System · From brief to proof
 
-[![Three layers connected by one thread](design-promises/images/thread.jpg)](https://github.com/maximebodereau/maximebodereau/tree/main/design-promises)
+[![A wooden tray of modular elements and a blue check mark](lean-design-system/images/tray.jpg)](https://github.com/maximebodereau/maximebodereau/tree/main/lean-design-system)
 
-[Design Promises](https://github.com/maximebodereau/maximebodereau/tree/main/design-promises) is my open UX method for designers and AI agents. When a list is sorted, should the selection follow the row or the file? A single counterexample exposes two readings of the same guideline. The toolkit includes a workshop, reusable cards, scenario tests and Lean 4 proofs.
+[Lean Design System](https://github.com/maximebodereau/maximebodereau/tree/main/lean-design-system) is my open method for designers and AI agents to build a design system and verify selected rules in Lean 4. Try Folio, a working library with a component catalogue, two themes and machine-checked lending rules.
 
-[Agent instructions](https://github.com/maximebodereau/maximebodereau/blob/main/design-promises/AGENTS.md) · [Guide en français](https://github.com/maximebodereau/maximebodereau/blob/main/design-promises/FR.md)
+[Download the kit](https://raw.githubusercontent.com/maximebodereau/maximebodereau/main/lean-design-system.zip) · [Agent procedure](https://github.com/maximebodereau/maximebodereau/blob/main/lean-design-system/AGENTS.md) · [Guide en français](https://github.com/maximebodereau/maximebodereau/blob/main/lean-design-system/FR.md)
+
+[Design Promises](https://github.com/maximebodereau/maximebodereau/tree/main/design-promises) is a companion workshop for finding counterexamples before formalizing a rule.
 
 ## Books and writing
 

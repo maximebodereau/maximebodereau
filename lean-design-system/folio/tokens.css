@@ -1,0 +1,30 @@
+/* Generated from system.json by verification/check.py. */
+:root {
+  --background: #F8F7F1;
+  --surface: #FFFFFF;
+  --text: #191A23;
+  --muted: #555660;
+  --accent: #2D3CC5;
+  --inverse: #FFFFFF;
+  --border: #777781;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --button-height: 44px;
+  --search-height: 48px;
+  --tab-height: 44px;
+}
+[data-theme="dark"] {
+  --background: #191A23;
+  --surface: #252630;
+  --text: #F8F7F1;
+  --muted: #C6C7D3;
+  --accent: #B5BBFF;
+  --inverse: #191A23;
+  --border: #9697A5;
+}

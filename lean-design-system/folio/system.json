@@ -1,0 +1,41 @@
+{
+  "colors": {
+    "paper": "#F8F7F1",
+    "white": "#FFFFFF",
+    "ink": "#191A23",
+    "slate": "#555660",
+    "cobalt": "#2D3CC5",
+    "stone": "#777781",
+    "graphite": "#252630",
+    "mist": "#C6C7D3",
+    "periwinkle": "#B5BBFF",
+    "steel": "#9697A5"
+  },
+  "themes": {
+    "light": {
+      "background": "paper", "surface": "white", "text": "ink",
+      "muted": "slate", "accent": "cobalt", "inverse": "white", "border": "stone"
+    },
+    "dark": {
+      "background": "ink", "surface": "graphite", "text": "paper",
+      "muted": "mist", "accent": "periwinkle", "inverse": "ink", "border": "steel"
+    }
+  },
+  "pairs": [
+    ["text", "background", 4.5], ["text", "surface", 4.5],
+    ["muted", "background", 4.5], ["muted", "surface", 4.5],
+    ["inverse", "accent", 4.5], ["accent", "background", 4.5],
+    ["accent", "surface", 4.5], ["border", "surface", 3], ["border", "background", 3]
+  ],
+  "space": [4, 8, 12, 16, 24, 32, 48, 64],
+  "components": {
+    "button": {"height": 44, "roles": ["accent", "inverse", "text", "border"]},
+    "search": {"height": 48, "roles": ["surface", "text", "muted", "border"]},
+    "tab": {"height": 44, "roles": ["text", "background", "accent"]}
+  },
+  "actions": {
+    "available": {"label": "Borrow", "next": "borrowed"},
+    "borrowed": {"label": "Return", "next": "available"},
+    "unavailable": {"label": "Unavailable", "next": null}
+  }
+}
