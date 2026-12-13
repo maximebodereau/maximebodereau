@@ -1,0 +1,17 @@
+name: Check promises
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 check.py examples/cases.json
+      - run: python3 -m unittest -v
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lean Promises.lean
+          if grep -En '\b(sorry|admit|axiom)\b' Promises.lean; then exit 1; fi

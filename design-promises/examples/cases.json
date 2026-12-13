@@ -1,0 +1,14 @@
+[
+  {"id":"R1","kind":"recovery","facts":{"photos":true,"roles":true},"expected":true},
+  {"id":"R2","kind":"recovery","facts":{"photos":false,"roles":true},"expected":false},
+  {"id":"R3","kind":"recovery","facts":{"photos":true,"roles":false},"expected":false},
+  {"id":"R4","kind":"recovery","facts":{"photos":false,"roles":false},"expected":false},
+  {"id":"S1","kind":"status","facts":{"color":true,"cue":true},"expected":true},
+  {"id":"S2","kind":"status","facts":{"color":false,"cue":false},"expected":false},
+  {"id":"S3","kind":"status","facts":{"color":true,"cue":false},"expected":false},
+  {"id":"S4","kind":"status","facts":{"color":false,"cue":true},"expected":true},
+  {"id":"I1","kind":"selection","facts":{"before":0,"after":0,"sameId":true},"expected":true},
+  {"id":"I2","kind":"selection","facts":{"before":0,"after":1,"sameId":false},"expected":false},
+  {"id":"I3","kind":"selection","facts":{"before":0,"after":0,"sameId":false},"expected":false},
+  {"id":"I4","kind":"selection","facts":{"before":0,"after":1,"sameId":true},"expected":true}
+]
