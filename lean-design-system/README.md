@@ -7,6 +7,41 @@
 
 ![A wooden tray organizes shapes, measures and a blue check mark](images/tray.jpg)
 
+## What could an AI agent break when it redesigns a button?
+
+You ask for a denser toolbar. The agent trims a button from 44 to 43 px. You might miss that pixel in a design review. Folio sets a minimum height of 44 px, so the change fails a check as soon as it enters the manifest.
+
+| Question | How to answer it |
+| --- | --- |
+| What should the button look like? | Design the hierarchy and shape in Figma. |
+| What does a reader see during loading or after an error? | Compare states in a component catalogue such as Storybook. |
+| What happens when someone presses Enter twice? | Replay the sequence in a browser test. |
+| Can repeated attempts unlock an unavailable book? | Lean 4 proves that the book stays unavailable for any number of attempts in Folio’s model. |
+
+Figma and Storybook are optional examples. Folio ships with its own HTML catalogue.
+
+### Three ways to break Folio
+
+With the prerequisites below, run `python3 verification/test_negative.py`. It changes disposable copies and checks that each change fails at the expected theorem. Here are three of the eight cases.
+
+| Change | Why it fails | What to check in the browser |
+| --- | --- | --- |
+| Set button height to 43 px | `controls_valid` requires at least 44 px in Folio’s manifest. | Measure the actual target in the compact toolbar. |
+| Give dark mode’s `inverse` the same color as `accent` | `ratios_met` rejects 1:1 contrast for a pair that requires 4.5:1. | Switch themes and read the label. |
+| Let an unavailable book become borrowed | `lending_contract` forbids this transition. | Try mouse and keyboard. Can readers tell why they have to wait? |
+
+### Two examples to model in your own product
+
+**Payments without overdrafts.** A €50 balance covers €50. Reject €50.01. Model amounts in cents with no fees and require every accepted debit to leave a nonnegative balance. Separately test simultaneous submissions on the server.
+
+**Editorial approval.** An editor approves version 7. A headline change creates version 8. If approval belongs to a specific revision, only version 7 can go live. Try publishing version 8 with the earlier approval. Check that the interface explains why another review is needed.
+
+Both examples need their own models and tests. The kit ships with [Folio’s proofs](verification/README.md).
+
+**Try this with an AI agent**
+
+> Make Folio’s toolbar more compact. Show why a 43 px button fails on a disposable copy. Keep the 44 px minimum and adjust surrounding space. Rerun the checks and measure the rendered button in both themes. Report anything you could not verify.
+
 ## Give this to your agent
 
 > Read AGENTS.md in Lean Design System. Build a working design system for [product] covering [journeys] on [platforms]. Start from the supplied brief, document assumptions, implement the foundations, themes, components and screens, then adapt the Lean checks to our actual data. Show a deliberate failure and a fix. Return a runnable demo and separate proof results from browser tests and unknowns.
